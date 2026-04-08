@@ -1,3 +1,4 @@
+// Step 1
 export default function TaskCard({ title, done }) {
   return (
     <div className="flex items-center gap-2 p-3 border-b">
@@ -10,6 +11,8 @@ export default function TaskCard({ title, done }) {
     </div>
   );
 }
+
+// Step 2
 
 // Conditional Rendering
 
@@ -45,3 +48,40 @@ export default function TaskList({ tasks }) {
     </ul>
   );
 }
+
+// Step 3
+
+// For Interactivity 
+
+'use client';
+
+import TaskList from './TaskList';
+
+export default function TaskBoard() {
+  const tasks = [{ id: 't1', title: 'Buy milk', done: false }];
+
+  function handleToggle(id) {
+    console.log('Toggle task', id);  // wired to state in Section 4
+  }
+
+  return <TaskList tasks={tasks} onToggle={handleToggle} />;
+}
+
+// For Receiving Data and Callback
+
+'use client';
+
+export default function TaskCard({ title, done, id, onToggle }) {
+  return (
+    <div className="flex items-center justify-between p-3 border-b">
+      <span className={done ? 'line-through text-gray-400' : ''}>
+        {title}
+      </span>
+      <button
+        className="text-sm text-green-700 hover:underline"
+        onClick={() => onToggle(id)}
+      >Toggle</button>
+    </div>
+  );
+}
+

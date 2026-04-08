@@ -1,3 +1,4 @@
+// Step 1
 import TaskCard from '@/components/TaskCard';
 
 export default function HomePage() {
