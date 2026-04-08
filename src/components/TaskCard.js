@@ -150,3 +150,32 @@ export default function AddTaskForm({ onAdd }) {
   );
 }
 
+// Step 6
+'use client';
+
+import { useState, useEffect } from 'react';
+
+export default function TaskBoard() {
+  // Lazy initializer — reads localStorage ONCE on mount
+  // Guard typeof window: Next.js SSR has no window object
+  const [tasks, setTasks] = useState(() => {
+    if (typeof window === 'undefined') return [];
+    const saved = localStorage.getItem('tasks');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  // Write to localStorage whenever tasks changes
+  useEffect(() => {
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+  }, [tasks]);         // dependency array — re-runs when tasks changes
+
+  // Update browser tab title with active task count
+  useEffect(() => {
+    const active = tasks.filter((t) => !t.done).length;
+    document.title = `${active} tasks remaining`;
+    return () => { document.title = 'Task Manager'; }; // cleanup
+  }, [tasks]);
+
+  // ...
+}
+
