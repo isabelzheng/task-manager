@@ -12,42 +12,6 @@ export default function TaskCard({ title, done }) {
   );
 }
 
-// Step 2
-
-// Conditional Rendering
-
-// 1. Ternary — two branches
-{isLoading ? <Spinner /> : <TaskList />}
-
-// 2. Short-circuit — show or nothing
-{hasError && <ErrorBanner message={error} />}
-
-// 3. Early return — complex logic or guards
-export default function TaskCard({ task }) {
-  if (!task) return null;
-  if (task.archived) return <ArchivedBadge />;
-  return <div className="p-2">{task.title}</div>;
-}
-
-import TaskCard from './TaskCard';
-
-
-// List Rendering 
-
-export default function TaskList({ tasks }) {
-  if (tasks.length === 0) {
-    return <p className="text-gray-400 p-4">No tasks yet!</p>;
-  }
-  return (
-    <ul className="divide-y">
-      {tasks.map((task) => (          // key on the outermost element
-        <li key={task.id}>
-          <TaskCard title={task.title} done={task.done} />
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 // Step 3
 
@@ -177,5 +141,59 @@ export default function TaskBoard() {
   }, [tasks]);
 
   // ...
+}
+
+// Step 7 
+'use client';
+
+import { useState, useEffect } from 'react';
+import TaskStats   from './TaskStats';
+import AddTaskForm from './AddTaskForm';
+import TaskList    from './TaskList';
+
+export default function TaskBoard() {
+  const [tasks,  setTasks]  = useState([]);
+  const [filter, setFilter] = useState('all');
+
+  // Persist to localStorage ...
+
+  const completed = tasks.filter((t) => t.done).length;
+  const active    = tasks.length - completed;
+  const visible   =
+    filter === 'all'    ? tasks :
+    filter === 'done'   ? tasks.filter((t) => t.done) :
+                           tasks.filter((t) => !t.done);
+
+  function handleAdd(title) {
+    setTasks([...tasks, { id: crypto.randomUUID(), title, done: false }]);
+  }
+  function handleToggle(id) {
+    setTasks(tasks.map((t) => t.id === id ? { ...t, done: !t.done } : t));
+  }
+  function handleDelete(id)  { setTasks(tasks.filter((t) => t.id !== id)); }
+  function handleClearDone() { setTasks(tasks.filter((t) => !t.done)); }
+
+  return (
+    <div className="max-w-lg mx-auto p-6">
+      <TaskStats                       {/* sibling 1: reads counts */}
+        total={tasks.length} completed={completed} active={active}
+        onClearCompleted={handleClearDone}
+      />
+      <AddTaskForm onAdd={handleAdd} />
+      <div className="flex gap-2 mb-4">
+        {['all', 'active', 'done'].map((f) => (
+          <button key={f} onClick={() => setFilter(f)}
+            className={`px-3 py-1 rounded text-sm
+              ${filter === f ? 'bg-green-700 text-white' : 'border'}`}
+          >{f}</button>
+        ))}
+      </div>
+      <TaskList                        {/* sibling 2: reads + updates */}
+        tasks={visible}
+        onToggle={handleToggle}
+        onDelete={handleDelete}
+      />
+    </div>
+  );
 }
 
