@@ -1,5 +1,6 @@
 // Step 1
 import TaskCard from '@/components/TaskCard';
+import TaskList from '@/components/TaskList';
 
 export default function HomePage() {
   return (
@@ -12,6 +13,10 @@ export default function HomePage() {
   );
 }
 
-
-
+// Step 2
+const task = [
+  { id: 1, title: 'Buy groceries', done: false },
+  { id: 2, title: 'Finish project', done: true },
+  { id: 3, title: 'Call doctor', done: false }
+];
 
