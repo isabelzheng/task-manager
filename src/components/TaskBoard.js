@@ -5,7 +5,7 @@ import TaskStats   from './TaskStats';
 import AddTaskForm from './AddTaskForm';
 import TaskList from "./TaskList";
 
-export default function TaskBoard() {
+export default function TaskBoard() { 
   const [tasks, setTasks] = useState(() => {
     if (typeof window === 'undefined') return [];
     const saved = localStorage.getItem('tasks');
@@ -14,6 +14,10 @@ export default function TaskBoard() {
 
   const [filter, setFilter] = useState('all');
 
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]); // dependency array — re-runs when tasks changes
+
   const completed = tasks.filter((t) => t.done).length;
   const active    = tasks.length - completed;
   const visible   =
@@ -21,21 +25,15 @@ export default function TaskBoard() {
     filter === 'done'   ? tasks.filter((t) => t.done) :
                            tasks.filter((t) => !t.done);
  
-  function handleAdd(title) {
-    setTasks([...tasks, { id: crypto.randomUUID(), title, done: false }]);
-  }
   function handleToggle(id) {
     setTasks(tasks.map((t) => t.id === id ? { ...t, done: !t.done } : t));
   }
   function handleDelete(id)  { setTasks(tasks.filter((t) => t.id !== id)); }
+   function handleAdd(title) {
+    setTasks([...tasks, { id: crypto.randomUUID(), title, done: false }]);
+  }
   function handleClearDone() { setTasks(tasks.filter((t) => !t.done)); }
 
-  // Write to localStorage whenever tasks changes
-  useEffect(() => {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-  }, [tasks]); // dependency array — re-runs when tasks changes
-
-  // Update browser tab title with active task count
   useEffect(() => {
     const active = tasks.filter((t) => !t.done).length;
     document.title = `${active} tasks remaining`;
@@ -55,7 +53,7 @@ export default function TaskBoard() {
         {['all', 'active', 'done'].map((f) => (
           <button key={f} onClick={() => setFilter(f)}
             className={`px-3 py-1 rounded text-sm
-              ${filter === f ? 'bg-green-700 text-white' : 'border'}`}
+              ${filter === f ? 'bg-blue-700 text-white' : 'border'}`}
           >{f}</button>
         ))}
       </div>

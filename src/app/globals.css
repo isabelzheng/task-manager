@@ -1,8 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f3;
+  --foreground: #5a4a42;
+
+  /* Pastel colors */
+  --pastel-pink: #f5d5e0;
+  --pastel-blue: #d5e8f5;
+  --pastel-purple: #e8d5f5;
+  --pastel-green: #d5f5e0;
+  --pastel-yellow: #f5f0d5;
+  --pastel-peach: #f5e0d5;
+
+  /* Status colors */
+  --status-done: #a8d5c4;
+  --status-active: #b8d4f1;
+  --status-pending: #f5d5b8;
 }
 
 @theme inline {
@@ -14,8 +27,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #2a2420;
+    --foreground: #e8dcd5;
+
+    --pastel-pink: #ffc3cf;
+    --pastel-blue: #4a8fb0;
+    --pastel-purple: #8a64c8;
+    --pastel-green: #4ac880;
+    --pastel-yellow: #c8b840;
+    --pastel-peach: #c88450;
+
+    --status-done: #5a9480;
+    --status-active: #5a7fa8;
+    --status-pending: #a87a50;
   }
 }
 
