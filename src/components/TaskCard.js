@@ -3,6 +3,12 @@
 // TYPE: Client 
 
 "use client";
+// PROPS:
+//  title: name of the task typed by the user
+//  done: boolean that signals completion of task if true
+//  id: special task identifier for each task
+//  onToggle: marks task as complete when interacted with
+//  onDelete: deletes task when interacted with 
 
 export default function TaskCard({ title, done, id, onToggle, onDelete }) {
   return (
