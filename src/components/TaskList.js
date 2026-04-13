@@ -1,4 +1,6 @@
-// Step 2
+// COMPONENT: TaskList
+// PURPOSE: Renders the filtered task list
+// TYPE: Server 
 import TaskCard from "./TaskCard";
 
 export default function TaskList({ tasks, onToggle, onDelete }) {

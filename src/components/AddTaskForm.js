@@ -1,3 +1,7 @@
+// COMPONENT: AddTaskForm
+// PURPOSE: Controlled form where users can submit new tasks into
+// TYPE: Client 
+
 'use client';
 
 import { useState } from 'react';

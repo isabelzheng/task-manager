@@ -1,3 +1,6 @@
+// COMPONENT: TaskStats
+// PURPOSE: Shows users how many tasks have been created and of which are active or completed 
+// TYPE: Client 
 "use client";
 
 export default function TaskStats({

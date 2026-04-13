@@ -1,3 +1,7 @@
+// COMPONENT: TaskBoard
+// PURPOSE: Owns all the states
+// TYPE: Client 
+
 "use client";
 
 import { useState, useEffect } from "react";

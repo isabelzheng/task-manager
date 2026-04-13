@@ -1,3 +1,7 @@
+// COMPONENT: TaskCard
+// PURPOSE: Single task row where users can toggle and delete tasks
+// TYPE: Client 
+
 "use client";
 
 export default function TaskCard({ title, done, id, onToggle, onDelete }) {
