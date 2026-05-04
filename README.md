@@ -2,7 +2,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 # Task Manager
 
-This project is a task manager that allows the user to add, complete, and keep track of tasks dynamically. 
+This project is a task manager that allows the user to add, complete, and keep track of tasks dynamically. This is a useful tool to keep track of everyday tasks. This can also be easily customizable to suit any additional user needs. 
 
 ## Running the Development Server Locally 
 
