@@ -10,17 +10,20 @@ import AddTaskForm from "./AddTaskForm";
 import TaskList from "./TaskList";
 
 export default function TaskBoard() {
-  const [tasks, setTasks] = useState(() => {
-    if (typeof window === "undefined") return [];
-    const saved = localStorage.getItem("tasks");
-    return saved ? JSON.parse(saved) : [];
-  });
-
+  const [tasks, setTasks] = useState([]);
   const [filter, setFilter] = useState("all");
+  const [hasLoaded, setHasLoaded] = useState(false);
 
   useEffect(() => {
+    const saved = localStorage.getItem("tasks");
+    if (saved) setTasks(JSON.parse(saved));
+    setHasLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hasLoaded) return;
     localStorage.setItem("tasks", JSON.stringify(tasks));
-  }, [tasks]); // dependency array — re-runs when tasks changes
+  }, [tasks, hasLoaded]);
 
   const completed = tasks.filter((t) => t.done).length;
   const active = tasks.length - completed;
